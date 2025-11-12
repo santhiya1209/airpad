@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airnew Navbar</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{
+            font-family: 'poppins';
+        }
+        
+header {
+    background-color: #fff;
+    height:300px;
+}
+
+.navbar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    flex-wrap: wrap;
+}
+.logo-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%; /* Optional: if you want the logo to be round */
+    margin-top: 5px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.nav-links li a {
+    color: black;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    font-size: 1.6rem;
+    font-weight: bold;
+    position: relative;
+    transition: color 0.3s, background-color 0.3s;
+}
+
+/* Double color change on hover */
+.nav-links li a:hover {
+    color: #007bff; /* First hover color */
+    background-color: #f0f0f0; /* Second hover color */
+}
+
+/* Active line with 2 dots at end */
+.nav-links li a.active {
+    color: #007bff;
+    font-weight: bold;
+}
+.user-icons {
+    display: flex;
+    align-items: center;
+     font-size: 1.4rem;
+}
+
+.profile-img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+.user-icons a {
+    color: #2979FF;
+    font-size: 20px;
+    margin-right: 15px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.user-icons a:hover {
+    color: #007bff;
+}
+
+.hamburger {
+    display: none; 
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    -webkit-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+    background-color:black;
+}
+
+/* Second line for search box */
+.navbar-bottom {
+    display: flex;
+    justify-content: center;
+    padding: 10px 5%;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 500px; /* Max width for centering effect */
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    overflow: hidden;
+     color:black;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 8px 15px;
+    border: none;
+    color:black;
+    outline: none;
+}
+
+.search-box button {
+    background-color: transparent;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    color: black;
+}
+
+.search-box button i {
+    font-size: 1.4rem;
+    color:black;
+}
+
+
+/* Responsiveness using media queries */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: #fff;
+        position: absolute;
+        top: 80px; /* Adjust based on navbar-top height */
+        left: 0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+    }
+
+    .nav-links li a {
+        padding: 15px;
+        text-align: center;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .user-icons {
+        margin-left: auto;
+    }
+
+    .profile-img, .user-icons a {
+        margin-right: 10px;
+    }
+}
+
+        /* Footer Styling */
+.site-footer {
+    background-color: #2979FF;
+    color: #fff;
+    padding: 40px 0 20px;
+}
+
+.footer-container {
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-widgets {
+    display: flex;
+    flex-wrap: wrap; /* Allows columns to wrap on smaller screens */
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.footer-widget {
+    flex: 1;
+    min-width: 200px; /* Ensures a minimum width for columns before wrapping */
+    margin-bottom: 20px;
+    padding-right: 15px;
+}
+
+.footer-logo {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.footer-widget h4 {
+    color: white; /* Brand color for headings */
+    border-bottom: 2px solid #007BFF;
+    padding-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.footer-widget ul {
+    list-style: none; /* Removes bullet points from lists */
+}
+
+.footer-widget ul li a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    font-size: 1.4rem;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+
+.footer-widget ul li a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.footer-widget p {
+    color: white; 
+     font-size: 1.4rem;
+    margin-bottom: 10px;
+    text-decoration: none;
+    
+
+}
+
+.footer-widget p i {
+    margin-right: 10px;
+    color: #007BFF;
+     font-size: 1.4rem;
+    text-decoration: none;
+}
+
+/* Social Icons Styling */
+.social-icons a {
+    color: #fff;
+    font-size: 1.4rem;
+    margin-right: 15px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: #007BFF;
+}
+
+/* Footer Bottom Styling */
+.footer-bottom {
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 1.4rem;
+    color: black;
+}
+
+.footer-bottom a {
+    color: #007BFF;
+    text-decoration: none;
+}
+
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+/* Responsiveness (Media Queries) */
+@media screen and (max-width: 768px) {
+    .footer-widgets {
+        flex-direction: column; /* Stacks columns vertically on mobile */
+    }
+    
+    .footer-widget {
+        min-width: 100%;
+        padding-right: 0;
+    }
+    
+    .brand-info {
+        margin-bottom: 30px;
+    }
+
+    .social-icons {
+        margin-top: 15px;
+    }
+}
+/* Trigger Button */
+.trigger-button {
+    padding: 12px 24px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    margin:100px;
+    text-align: center;
+    background-color: #2979FF;
+    color: white;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Popup Overlay (The dimmed background) */
+.popup-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Popup Content Container */
+.popup-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    position: relative;
+    max-width: 400px;
+    width: 90%; /* Responsive width */
+    transform: scale(0.95); /* Initial scale for animation */
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Popup open animation */
+.popup-overlay.active .popup-content {
+    transform: scale(1);
+}
+
+/* Close button style */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: black;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+/* Popup title */
+.popup-title {
+    margin: 0 0 20px 0;
+    font-size: 24px;
+    color: black;
+}
+
+/* Subtitle links container */
+.popup-subtitles {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Individual subtitle link styles */
+.subtitle-item {
+    text-decoration: none; /* Remove underline */
+    color: #555;
+    display: block;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+}
+
+.subtitle-item h4 {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* Hover effect for subtitles */
+.subtitle-item:hover {
+    background-color: #e9ecef;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 500px) {
+    .popup-content {
+        padding: 20px;
+    }
+    .popup-title {
+        font-size: 20px;
+    }
+    .subtitle-item h4 {
+        font-size: 16px;
+    }
+}
+.image-container {
+    /* Ensures the container spans the full width of the viewport */
+    width: 100%;
+    /* Optional: Add some spacing around the container if needed */
+    /* padding: 20px 0; */
+}
+
+.full-width-img {
+    /* Makes the image take the full width of its parent container */
+    width: 100%;
+
+    /* This is crucial for responsiveness: 
+       When the width changes, the height adjusts automatically 
+       to maintain the image's aspect ratio and prevent distortion. */
+    height: auto; 
+
+    /* Ensures the image doesn't have extra space below it (a common issue with images) */
+    display: block; 
+}
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar-top">
+            <div class="brand">
+                <img src="images/logo.png" alt="Logo" class="logo-img">
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blog.html">Blogs</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="about.html">About Us</a></li>
+            </ul>
+
+            <div class="user-icons">
+                <a href="profile.html"><img src="images/pp.png" alt="Profile" class="profile-img"></a> 
+                <a href="wishlist.html"><i class="fas fa-heart"></i></a> <!-- Wishlist Icon -->
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i></a> <!-- Cart Icon -->
+                <a href="bell.html"><i class="fas fa-bell"></i></a> <!-- Notification Icon -->
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+
+
+        <nav class="navbar-bottom">
+            <form class="search-box">
+                <input type="text" placeholder="Search...">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+        </nav>
+    </header>
+
+
+    <div class="image-container">
+        <img src="images/log1.png" alt="A descriptive alt text for the image" class="full-width-img">
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-widgets">
+
+                <div class="footer-widget brand-info">
+                    <img src="images/fl.png" alt="Company Logo" class="footer-logo">
+                    
+                </div>
+
+                <!-- Customer Service -->
+                <div class="footer-widget">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">My account</a></li>
+                        <li><a href="#">Checkup</a></li>
+                        <li><a href="#">Return</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div class="footer-widget">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blogs</a></li>
+                        <li><a href="#">Contact us </a></li>
+                        <li><a href="#">Policy</a></li>
+    
+                    </ul>
+                </div>
+
+                <!-- Our Information -->
+                <div class="footer-widget">
+                    <h4>Our Information</h4>
+                    <ul>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Customer Feed back</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Details -->
+                <div class="footer-widget">
+                    <h4>Contact Details</h4>
+                    <p><i class="fa fa-map-marker-alt"></i>12, north city-001</p>
+                    <p><i class="fa fa-phone"></i> +123-456-789</p>
+                    <p><i class="fa fa-envelope"></i>Airnew@gmail.com</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Section -->
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> All rights reserved. <br> Terms & Conditions || Privacy policy</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Update copyright year dynamically
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+    <script>
+        /*profile*/
+document.addEventListener('DOMContentLoaded', () => {
+    const openPopupBtn = document.getElementById('openPopupBtn');
+    const popupOverlay = document.getElementById('accountPopup');
+    const closeBtn = document.querySelector('.close-btn');
+
+    // Function to open the popup
+    function openPopup() {
+        popupOverlay.style.display = 'flex';
+        // Add a class for animation after a slight delay
+        setTimeout(() => {
+            popupOverlay.classList.add('active');
+        }, 10);
+    }
+
+    // Function to close the popup
+    function closePopup() {
+        popupOverlay.classList.remove('active');
+        // Hide the popup after the animation finishes
+        setTimeout(() => {
+            popupOverlay.style.display = 'none';
+        }, 300);
+    }
+
+    // Open popup when the trigger button is clicked
+    openPopupBtn.addEventListener('click', openPopup);
+
+    // Close popup when the 'x' button is clicked
+    closeBtn.addEventListener('click', closePopup);
+
+    // Close popup if the user clicks outside the content
+    popupOverlay.addEventListener('click', (e) => {
+        if (e.target === popupOverlay) {
+            closePopup();
+        }
+    });
+}); 
+
+    </script>
+
+    <script>
+        const hamburger = document.querySelector(".hamburger");
+const navLinks = document.querySelector(".nav-links");
+
+hamburger.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
+</script>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
